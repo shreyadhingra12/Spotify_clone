@@ -1,6 +1,7 @@
 const userModel = require("../model/user.model");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
+require("dotenv").config();
 
 async function registerUser(req,res) {
     const {username, email, password, role = "User"} = req.body; 
@@ -27,7 +28,7 @@ async function registerUser(req,res) {
     const token = jwt.sign({
         id: user._id,
         role: user.role,
-    },process.env.JWT_SCERET)
+    },process.env.JWT_SECRET);
 
     res.cookie("token",token)
 

@@ -24,4 +24,4 @@ const userSchema = new mongoose.Schema({
 
 const userModel = mongoose.model("user",userSchema)
 
-modeule.exports = userModel;
+module.exports = userModel;
