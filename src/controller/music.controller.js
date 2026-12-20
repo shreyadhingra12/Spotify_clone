@@ -1,18 +1,19 @@
+//Handles authentication, file uploading and saving music.
 const musicModel = require("../model/music.model");
 const {uploadFile} = require("../services/storage.services");
 const jwt = require("jsonwebtoken");
 
 async function createMusic(req,res) {
-    const token = req.cookies.token;
+    const token = req.cookies.token;//Extracts the JWT token from the browser cookies.This token was generated during login or registration.
 
     if(!token){
         return res.status(401).json({message: "Unauthorized"})
     }
 
     try {
-        const decoded = jwt.verify(token,process.env.JWT_SECRET)
+        const decoded = jwt.verify(token,process.env.JWT_SECRET)//jwt.verify() checks whether the token is valid using the secret key.
 
-        if(decoded !== "artist"){
+        if(decoded.role !== "artist"){
             return res.status(403).json({message:" You don't have access to create an music"})
         }
     } catch (error) {

@@ -1,3 +1,7 @@
+/*
+Defines the API endpoint.
+*/
+
 const express = require('express')
 const musicController = require("../controller/music.controller")
 

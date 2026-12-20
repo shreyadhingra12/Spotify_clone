@@ -1,6 +1,10 @@
+/*
+Defines the structure of music in MongoDB.
+*/
 const mongoose = require('mongoose');
 
 const musicSchema = new mongoose.Schema({
+    //Stores the URL of the uploaded music file.->store the URL in MongoDB
     uri:{
         type: String,
         required: true,
