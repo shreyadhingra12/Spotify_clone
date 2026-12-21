@@ -16,9 +16,7 @@ async function createMusic(req,res) {
         if(decoded.role !== "artist"){
             return res.status(403).json({message:" You don't have access to create an music"})
         }
-    } catch (error) {
-        return res.status(401).json({message:"Unauthorized"})
-    }
+    
 
     const {title} = req.body;
     const file = req.file;
@@ -40,6 +38,13 @@ async function createMusic(req,res) {
             artist: music.artist,
         }
     })
+    
+    }catch (error) {
+        console.log(error);
+        return res.status(500).json({
+             message: error.message
+        });
+}
 }
 
 module.exports = {createMusic}
