@@ -48,4 +48,14 @@ async function createAlbum(req,res) {
             }
         })
     } 
-module.exports = {createMusic, createAlbum}
+
+async function getAllMusic(req,res) {
+    const music = await musicModel.find()
+
+    res.status(200).json({
+        message: "Music fetched Successfully",
+        music: music,
+    })
+}
+
+module.exports = {createMusic, createAlbum, getAllMusic }
